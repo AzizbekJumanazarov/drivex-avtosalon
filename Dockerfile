@@ -8,7 +8,7 @@ RUN a2enmod rewrite headers expires \
 
 ENV PORT=10000
 COPY . /var/www/html/
-RUN rm -rf /var/www/html/database/data /var/www/html/docs \
+RUN rm -rf /var/www/html/database/data /var/www/html/docs /var/www/html/install.php \
  && mkdir -p /var/www/html/database/data /var/www/html/uploads/cars \
  && chown -R www-data:www-data /var/www/html/database /var/www/html/uploads
 
