@@ -56,7 +56,7 @@
             <div class="field"><label for="l-user">Login</label><input class="input" id="l-user" name="username" autocomplete="username" required></div>
             <div class="field"><label for="l-pass">Parol</label><input class="input" id="l-pass" name="password" type="password" autocomplete="current-password" required></div>
             <button class="btn btn-primary btn-block" type="submit">Kirish ${icon('arrow')}</button>
-            <p class="muted" style="font-size:13px">Birinchi kirish: <b>admin</b> / <b>admin123</b> — kirgach parolni “Sozlamalar”da almashtiring.</p>
+            <p class="muted" style="font-size:13px">Login: <b>admin</b>. Parol o'rnatish usuliga bog'liq — README.md ga qarang. Kirgach parolni “Sozlamalar”da almashtirish mumkin.</p>
             <a href="../index.html" class="muted" style="font-size:14px">← Saytga qaytish</a>
           </form>
         </div>
