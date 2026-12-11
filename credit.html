@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avtokredit — DriveX Avtosalon</title>
+  <meta name="description" content="Avtokredit kalkulyatori: boshlang'ich to'lov, muddat va oylik to'lovni hisoblang. To'lov jadvali va kerakli hujjatlar.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .sched { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sched th { text-align: right; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    .sched td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--paper-2); font-variant-numeric: tabular-nums; }
+    .sched th:first-child, .sched td:first-child { text-align: left; }
+    .sched-wrap { max-height: 420px; overflow: auto; }
+    .docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .doc { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; }
+    .doc b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 30px; color: var(--accent); margin-bottom: 10px; }
+    .faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; }
+    .faq details + details { margin-top: 10px; }
+    .faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .faq summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--accent); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { margin-top: 10px; color: var(--muted); }
+    .pick { display: flex; gap: 12px; align-items: end; margin-bottom: 18px; flex-wrap: wrap; }
+    .pick .field { flex: 1; min-width: 240px; }
+    @media (max-width: 900px) { .docs { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-root="" data-page="credit">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Yo'l"><a href="index.html">Bosh sahifa</a><span>Kredit</span></nav>
+        <h1>Avtokredit — 24% dan, 60 oygacha</h1>
+        <p>Mashinani tanlang yoki narxni kiriting, boshlang'ich to'lov va muddatni belgilang — oylik to'lov va to'liq jadval darhol hisoblanadi.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="pick">
+          <div class="field"><label for="pick-car">Katalogdan mashina tanlash</label>
+            <select class="select" id="pick-car"><option value="">— Narxni o'zim tanlayman —</option></select></div>
+        </div>
+        <div id="calc"></div>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0">
+      <div class="container">
+        <div class="panel">
+          <div class="section-head" style="margin-bottom:16px"><div><span class="eyebrow">To'lov jadvali</span><h2 style="font-size:24px">Oyma-oy to'lovlar</h2></div>
+            <p id="sched-sum" style="font-weight:600;color:var(--text)"></p></div>
+          <div class="sched-wrap">
+            <table class="sched"><thead><tr><th>Oy</th><th>Oylik to'lov</th><th>Asosiy qarz</th><th>Foiz</th><th>Qoldiq</th></tr></thead><tbody id="sched"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Qanday olinadi</span><h2>3 qadamda kredit</h2></div></div>
+        <div class="docs">
+          <div class="doc"><b>01</b><h3 style="font-size:18px;margin-bottom:8px">Ariza qoldiring</h3><p style="color:var(--muted)">Saytda yoki salonda. Menejer 15 daqiqa ichida qo'ng'iroq qiladi.</p></div>
+          <div class="doc"><b>02</b><h3 style="font-size:18px;margin-bottom:8px">Hujjatlarni topshiring</h3><p style="color:var(--muted)">Pasport (ID-karta), JSHSHIR va daromad haqida ma'lumotnoma.</p></div>
+          <div class="doc"><b>03</b><h3 style="font-size:18px;margin-bottom:8px">Mashinani oling</h3><p style="color:var(--muted)">Bank qarori odatda 1 ish kuni. Shartnoma imzolangach — kalitlar sizda.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:28px" id="faq-grid">
+        <div class="faq">
+          <span class="eyebrow">Savol-javob</span><h2 style="font-size:28px;margin:10px 0 20px">Ko'p beriladigan savollar</h2>
+          <details open><summary>Minimal boshlang'ich to'lov qancha?</summary><p>Yangi mashinalar uchun 10% dan. Boshlang'ich to'lov qancha ko'p bo'lsa, oylik to'lov va ustama shuncha kam.</p></details>
+          <details><summary>Muddatidan oldin to'lasam bo'ladimi?</summary><p>Ha, qolgan qarzni istalgan vaqtda jarimasiz yopishingiz mumkin. Foiz faqat qolgan summaga hisoblanadi.</p></details>
+          <details><summary>Ishlatilgan mashinaga kredit beriladimi?</summary><p>Ha, 10 yildan oshmagan mashinalarga. Muddat 36 oygacha.</p></details>
+          <details><summary>Rasmiy ish joyi bo'lmasa-chi?</summary><p>Daromadni tasdiqlovchi boshqa hujjatlar (YaTT guvohnomasi, bank ko'chirmasi) bilan ham ariza ko'rib chiqiladi.</p></details>
+        </div>
+        <div class="panel">
+          <h2>Kreditga ariza</h2>
+          <form id="credit-form" novalidate class="form-grid">
+            <input type="hidden" name="type" value="credit">
+            <input type="hidden" name="car_id" id="cf-car">
+            <div class="field"><label for="cf-name">Ismingiz</label><input class="input" id="cf-name" name="name" autocomplete="name"></div>
+            <div class="field"><label for="cf-phone">Telefon</label><input class="input" id="cf-phone" name="phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel"></div>
+            <div class="field full"><label for="cf-msg">Hisob-kitob</label><textarea class="textarea" id="cf-msg" name="message" rows="3"></textarea></div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+            <button class="btn btn-primary full" type="submit">Ariza yuborish</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/calc.js"></script>
+  <script src="assets/js/pages/credit.js"></script>
+</body>
+</html>

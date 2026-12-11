@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog — DriveX Avtosalon</title>
+  <meta name="description" content="DriveX avtosalonidagi barcha mashinalar: brend, kuzov, yoqilg'i, narx va yil bo'yicha filtr.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="catalog">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Yo'l"><a href="index.html">Bosh sahifa</a><span id="crumb-title">Katalog</span></nav>
+        <h1 id="page-title">Mashinalar katalogi</h1>
+        <p id="page-sub">Filtrlar yordamida o'zingizga mos mashinani toping. Narxlar so'mda, QQS bilan.</p>
+      </div>
+    </section>
+
+    <div class="container catalog">
+      <aside class="filters" id="filters" aria-label="Filtrlar">
+        <h3>Filtrlar <button type="button" id="reset">Tozalash</button></h3>
+        <div class="field"><label for="f-q">Qidiruv</label><input class="input" id="f-q" type="search" placeholder="Model yoki brend"></div>
+        <div class="field"><label for="f-brand">Brend</label><select class="select" id="f-brand"><option value="">Barcha brendlar</option></select></div>
+        <div class="field"><span class="label">Kuzov</span><div class="chips" data-chips="body"></div></div>
+        <div class="field"><span class="label">Yoqilg'i</span><div class="chips" data-chips="fuel"></div></div>
+        <div class="field"><span class="label">Uzatmalar qutisi</span><div class="chips" data-chips="transmission"></div></div>
+        <div class="field"><span class="label">Holati</span><div class="chips" data-chips="condition"></div></div>
+        <div class="field"><span class="label">Narx, mln so'm</span>
+          <div class="two-col"><input class="input" id="f-pmin" type="number" min="0" placeholder="dan" aria-label="Narx dan"><input class="input" id="f-pmax" type="number" min="0" placeholder="gacha" aria-label="Narx gacha"></div></div>
+        <div class="field"><span class="label">Ishlab chiqarilgan yil</span>
+          <div class="two-col"><select class="select" id="f-ymin" aria-label="Yil dan"><option value="">dan</option></select><select class="select" id="f-ymax" aria-label="Yil gacha"><option value="">gacha</option></select></div></div>
+        <button class="btn btn-dark btn-block filters-toggle" type="button" data-close-filters>Natijalarni ko'rish</button>
+      </aside>
+
+      <section aria-live="polite">
+        <div class="toolbar">
+          <div class="count" id="count">Yuklanmoqda...</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm filters-toggle" type="button" data-open-filters><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg> Filtrlar</button>
+            <select class="select" id="sort" aria-label="Saralash">
+              <option value="newest">Avval yangi qo'shilganlar</option>
+              <option value="price_asc">Avval arzonlari</option>
+              <option value="price_desc">Avval qimmatlari</option>
+              <option value="year_desc">Yili bo'yicha (yangi)</option>
+              <option value="mileage_asc">Kam yurganlar</option>
+            </select>
+          </div>
+        </div>
+        <div class="active-filters" id="active"></div>
+        <div class="car-grid" id="grid"></div>
+        <div class="load-more"><button class="btn btn-ghost" id="more" hidden>Yana ko'rsatish</button></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/pages/catalog.js"></script>
+</body>
+</html>

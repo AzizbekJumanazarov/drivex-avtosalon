@@ -1,0 +1,5 @@
+database/data/
+uploads/cars/*
+!uploads/cars/.gitkeep
+.DS_Store
+docs/

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aloqa — DriveX Avtosalon</title>
+  <meta name="description" content="DriveX avtosaloni manzili, telefon raqami va ish vaqti. Savolingizni yozib qoldiring.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="contact">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Yo'l"><a href="index.html">Bosh sahifa</a><span>Aloqa</span></nav>
+        <h1>Salonga keling yoki yozing</h1>
+        <p>Menejerlarimiz har kuni ishlaydi. Savolingizni qoldiring — ish vaqtida 15 daqiqa ichida javob beramiz.</p>
+      </div>
+    </section>
+
+    <div class="container contact-grid">
+      <div class="contact-cards" id="cards"></div>
+      <div class="panel">
+        <h2>Xabar yuborish</h2>
+        <p style="color:var(--muted);margin:-6px 0 20px">Narx, trade-in, servis yoki boshqa savollar bo'yicha.</p>
+        <form id="contact-form" class="form-grid" novalidate>
+          <input type="hidden" name="type" value="contact">
+          <div class="field"><label for="ct-name">Ismingiz</label><input class="input" id="ct-name" name="name" autocomplete="name"></div>
+          <div class="field"><label for="ct-phone">Telefon</label><input class="input" id="ct-phone" name="phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel"></div>
+          <div class="field full"><label for="ct-topic">Mavzu</label>
+            <select class="select" id="ct-topic" name="topic">
+              <option>Mashina narxi va mavjudligi</option><option>Trade-in (eski mashinani topshirish)</option><option>Kredit va bo'lib to'lash</option><option>Servis va kafolat</option><option>Boshqa</option>
+            </select></div>
+          <div class="field full"><label for="ct-msg">Xabar</label><textarea class="textarea" id="ct-msg" name="message" rows="4" placeholder="Savolingizni yozing"></textarea></div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <button class="btn btn-primary full" type="submit">Yuborish</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="container" style="margin-top:28px">
+      <iframe class="map" title="Salon joylashuvi xaritada" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=60.6050%2C41.5420%2C60.6550%2C41.5660&amp;layer=mapnik&amp;marker=41.5530%2C60.6310"></iframe>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script>
+    (function () {
+      const { SITE, icon, qs, layout, bindForm, Api, toast } = window.App;
+      layout('contact');
+      const cards = [
+        ['phone', 'Telefon', `<a href="tel:${SITE.phoneHref}">${SITE.phone}</a>`],
+        ['mail', 'Elektron pochta', `<a href="mailto:${SITE.email}">${SITE.email}</a>`],
+        ['pin', 'Manzil', SITE.address],
+        ['clock', 'Ish vaqti', SITE.hours],
+      ];
+      qs('#cards').innerHTML = cards.map(([i, t, v]) => `<div class="contact-card"><div class="icon-wrap">${icon(i)}</div><div><span>${t}</span><b>${v}</b></div></div>`).join('');
+      bindForm(qs('#contact-form'), async (data, form) => {
+        data.message = `[${data.topic}] ${data.message || ''}`.trim();
+        delete data.topic;
+        await Api.sendRequest(data);
+        form.reset();
+        toast("Xabaringiz yuborildi. Rahmat!");
+      });
+    })();
+  </script>
+</body>
+</html>

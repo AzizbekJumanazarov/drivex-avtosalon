@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+
+# api ichidagi yordamchi fayllarni to'g'ridan-to'g'ri ochishni taqiqlash
+<FilesMatch "^(_bootstrap|db|config)\.php$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>

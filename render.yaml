@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: drivex-avtosalon
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/brands.php
+    envVars:
+      - key: ADMIN_PASSWORD
+        generateValue: true
